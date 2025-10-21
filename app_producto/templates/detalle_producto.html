@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ producto.nombre }} | Moon Thread Boutique{% endblock %}
+
+{% block contenido %}
+<article class="product-detail">
+    <div class="product-banner">
+        {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" alt="Foto de {{ producto.nombre }}" class="detail-photo">
+        {% else %}
+            <div class="detail-placeholder">👤</div>
+        {% endif %}
+        <div class="producto-info">
+            <h1>{{ producto.nombre }}</h1>
+            <h3>{{ producto.descripcion }}</h3>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'app_producto:editar_producto' producto.id %}" class="btn btn-secondary">✏️ Editar</a>
+        <a href="{% url 'app_producto:borrar_producto' producto.id %}" class="btn btn-danger">🗑️ Borrar</a>
+    </div>
+
+    <section class="category-section">
+        <h2>Categorias</h2>
+        {% if producto.categorias.all %}
+        <ul class="category-list">
+            {% for categoria in producto.categorias.all %}
+            <li>{{ categoria.nombre }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty-message">Este producto no tiene categorías registradas.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}
